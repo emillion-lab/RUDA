@@ -9,7 +9,8 @@
 <style>
 :root{
   --bg:#0e1116; --panel:#161b22; --line:#242b36; --txt:#dbe2ea; --dim:#8a96a5;
-  --uran:#d4e157; --zlato:#ffc94d; --med:#ff8a65; --pbzn:#8fa6b8; --drugo:#7e8ce0;
+  --uran:#9e9d24; --zlato:#f9a825; --med:#e64a19; --pbzn:#607d8b;
+  --met:#8d6e63; --energo:#37474f; --ind:#26a69a;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:var(--bg);color:var(--txt);
@@ -29,23 +30,23 @@ h1 small{font-weight:400;letter-spacing:normal;color:var(--dim);font-size:12px;m
   border:1px solid var(--line);background:#0e1116;font-size:12.5px;color:var(--dim);
   cursor:pointer;user-select:none;transition:all .15s}
 .chip .dot{width:9px;height:9px;border-radius:50%;background:var(--c);opacity:.35}
-.chip.on{color:var(--txt);border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,#0e1116)}
+.chip.on{color:var(--txt);border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,#0e1116)}
 .chip.on .dot{opacity:1;box-shadow:0 0 6px var(--c)}
 
-#map{flex:1;background:var(--bg)}
-.leaflet-container{background:#0b0e12;font-family:inherit}
+#map{flex:1;background:#e8e4dc}
+.leaflet-container{background:#e8e4dc;font-family:inherit}
 
 /* Сигнатура: радиоактивен пулс на урановите маркери */
-.u-pulse{border-radius:50%;background:var(--uran);
-  box-shadow:0 0 0 0 rgba(212,225,87,.55);animation:upulse 2.2s infinite}
+.u-pulse{border-radius:50%;background:#c0ca33;border:2px solid #33691e;
+  box-shadow:0 0 0 0 rgba(158,157,36,.6);animation:upulse 2.2s infinite}
 @keyframes upulse{
-  0%{box-shadow:0 0 0 0 rgba(212,225,87,.55)}
-  70%{box-shadow:0 0 0 14px rgba(212,225,87,0)}
-  100%{box-shadow:0 0 0 0 rgba(212,225,87,0)}}
-@media (prefers-reduced-motion: reduce){.u-pulse{animation:none;box-shadow:0 0 8px rgba(212,225,87,.6)}}
+  0%{box-shadow:0 0 0 0 rgba(158,157,36,.6)}
+  70%{box-shadow:0 0 0 14px rgba(158,157,36,0)}
+  100%{box-shadow:0 0 0 0 rgba(158,157,36,0)}}
+@media (prefers-reduced-motion: reduce){.u-pulse{animation:none;box-shadow:0 0 8px rgba(158,157,36,.7)}}
 
 .leaflet-popup-content-wrapper{background:var(--panel);color:var(--txt);border-radius:10px;
-  border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.55)}
+  border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .leaflet-popup-tip{background:var(--panel)}
 .leaflet-popup-content{margin:12px 14px;font-size:13px;line-height:1.45}
 .pp-name{font-weight:700;font-size:14.5px;margin-bottom:2px}
@@ -58,16 +59,14 @@ h1 small{font-weight:400;letter-spacing:normal;color:var(--dim);font-size:12px;m
 
 #info-btn{position:absolute;right:10px;bottom:24px;z-index:1000;width:40px;height:40px;
   border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--txt);
-  font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+  font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 #info{position:absolute;inset:auto 10px 74px 10px;z-index:1000;background:var(--panel);
   border:1px solid var(--line);border-radius:12px;padding:14px;font-size:12.5px;line-height:1.55;
-  color:var(--dim);display:none;max-height:55%;overflow-y:auto;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+  color:var(--dim);display:none;max-height:55%;overflow-y:auto;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 #info.open{display:block}
 #info b{color:var(--txt)}
 #info a{color:#6fb3ff;text-decoration:none}
-.leaflet-control-attribution{background:rgba(14,17,22,.75)!important;color:#5c6773!important;font-size:9px!important}
-.leaflet-control-attribution a{color:#7a8694!important}
-.leaflet-bar a{background:var(--panel)!important;color:var(--txt)!important;border-color:var(--line)!important}
+.leaflet-bar a{background:#fff!important;color:#333!important}
 </style>
 </head>
 <body>
@@ -82,18 +81,17 @@ h1 small{font-weight:400;letter-spacing:normal;color:var(--dim);font-size:12px;m
 <button id="info-btn" aria-label="Информация">ⓘ</button>
 <div id="info">
   <b>Източници и точност</b><br>
-  • <b>USGS MRDS</b> — 24 обекта с координати от базата (замразена 2011 г., точност ±1–2 км).<br>
+  • <b>USGS MRDS</b> — обекти с координати от базата (замразена 2011 г., точност ±1–2 км).<br>
   • <b>Уранови находища</b> — по доклада на МААЕ <a href="https://infcis.iaea.org/udepo/Resources/Countries/Bulgaria.pdf" target="_blank">UDEPO Bulgaria</a> и публична литература. Координатите са <b>приблизителни — по населено място</b>, не по рудното тяло. Всички уранови обекти са закрити (добивът спира 1990–1994 г.) и са в рехабилитация.<br>
-  • <b>Злато (допълнени)</b> — действащи и исторически обекти по публични данни, също приблизителни.<br><br>
+  • <b>Допълнени обекти</b> (злато, енергийни, индустриални) — по публични данни, също приблизителни.<br><br>
   <b>Внимание:</b> картата е информационна. Проучване и добив изискват разрешение по ЗПБ; много площи са под действащи концесии — проверка в <a href="https://nkr.government.bg" target="_blank">НКР</a>.<br><br>
   Пълни данни: <a href="https://mrdata.usgs.gov/mrds/" target="_blank">MRDS</a> · <a href="https://infcis.iaea.org/UDEPO" target="_blank">UDEPO</a> · <a href="https://www.mindat.org/loc-1275.html" target="_blank">Mindat България</a>
 </div>
 
 <script>
 // ---- ДАННИ ------------------------------------------------------------
-// cat: uran | zlato | med | pbzn | drugo
+// cat: uran | zlato | med | pbzn | met | energo | ind
 // approx=1 → координати по населено място (не по рудно тяло)
-// src: mrds → линк към пълния запис; udepo/публ. → без директен запис
 const D=[
 // ☢ УРАН — закрити находища/рудници (МААЕ UDEPO, координати приблизителни)
 {n:"Бухово (Готен)",c:"uran",com:"Уран (черни шисти, най-старото — от 1938 г.)",st:"Закрито, рехабилитация",la:42.766,lo:23.566,approx:1,src:"udepo"},
@@ -108,12 +106,13 @@ const D=[
 {n:"Сборище (Сливенско)",c:"uran",com:"Уран (ISL)",st:"Закрито",la:42.680,lo:25.800,approx:1,src:"udepo"},
 {n:"Марица — ISL район (Симеоновградско)",c:"uran",com:"Уран (ин-ситу излужване)",st:"Закрито",la:42.030,lo:25.830,approx:1,src:"udepo"},
 
-// 🥇 ЗЛАТО — MRDS + допълнени действащи/исторически
+// 🥇 ЗЛАТО
 {n:"Челопеч",c:"zlato",com:"Злато, мед, сребро (Au-Cu епитермално)",st:"Действащ рудник (Dundee)",la:42.49868,lo:24.08512,src:"mrds",id:10134214},
 {n:"Елаците",c:"zlato",com:"Мед + злато, молибден, рений, сребро",st:"Действащ открит рудник",la:42.74867,lo:24.50182,src:"mrds",id:0},
 {n:"Ада тепе (Крумовград)",c:"zlato",com:"Злато, сребро",st:"Действащ рудник (Dundee, от 2019)",la:41.440,lo:25.660,approx:1,src:"публ."},
 {n:"Милин камък (Брезник)",c:"zlato",com:"Злато, сребро",st:"Действащ подземен рудник",la:42.735,lo:22.888,approx:1,src:"публ."},
 {n:"Злата (Трън)",c:"zlato",com:"Злато",st:"Историческо; концесията отказана 2017",la:42.807,lo:22.626,approx:1,src:"публ."},
+{n:"Седефче (Момчилградско)",c:"zlato",com:"Злато, сребро (епитермално)",st:"Проучвано находище",la:41.42,lo:25.55,approx:1,src:"публ."},
 {n:"Чипровци",c:"zlato",com:"Олово, сребро, злато (исторически от средновековието)",st:"Закрито",la:43.36538,lo:22.83516,src:"mrds",id:0},
 {n:"Маджарово",c:"zlato",com:"Олово-цинк + злато (палеовулкан)",st:"Закрито",la:41.635,lo:25.860,approx:1,src:"публ."},
 
@@ -121,6 +120,8 @@ const D=[
 {n:"Асарел (Панагюрище)",c:"med",com:"Мед, молибден",st:"Действащ открит рудник",la:42.48198,lo:24.06852,src:"mrds",id:0},
 {n:"Медет",c:"med",com:"Мед, молибден, сяра",st:"Закрит (изчерпан)",la:42.54867,lo:24.83511,src:"mrds",id:0},
 {n:"МДК Пирдоп („Георги Дамянов“)",c:"med",com:"Медодобивен завод + Au, Se, Ag",st:"Действащ (Aurubis)",la:42.73197,lo:24.18512,src:"mrds",id:0},
+{n:"Росен (Бургаско)",c:"med",com:"Мед (жилен тип, Медни рид)",st:"Закрито",la:42.30,lo:27.57,approx:1,src:"публ."},
+{n:"Малко Търново",c:"med",com:"Мед (Странджа)",st:"Закрито",la:41.98,lo:27.52,approx:1,src:"публ."},
 
 // ⬜ ОЛОВО-ЦИНК (Родопите — Мадан/Златоград/Рудозем)
 {n:"Мадан — Горубсо I",c:"pbzn",com:"Олово, цинк",st:"Рудодобив",la:41.482,lo:24.935,src:"mrds",id:0},
@@ -136,26 +137,44 @@ const D=[
 {n:"КЦМ Пловдив",c:"pbzn",com:"Цинк, олово — металургичен завод",st:"Действащ",la:42.13198,lo:24.7518,src:"mrds",id:0},
 {n:"ОЦК Кърджали",c:"pbzn",com:"Олово, цинк — металургичен завод",st:"Закрит (2012)",la:41.63199,lo:25.38508,src:"mrds",id:0},
 
-// ⚙️ ДРУГИ
-{n:"Странджа/Кости (запис MRDS — коорд. под въпрос)",c:"drugo",com:"Титан, желязо, ванадий",st:"Проявление",la:42.76004,lo:25.23332,src:"mrds",id:10008264},
-{n:"Сакар планина",c:"drugo",com:"Титан",st:"Перспектива",la:41.99868,lo:26.25177,src:"mrds",id:0},
-{n:"Варненски манганов басейн (Оброчище)",c:"drugo",com:"Манган",st:"Рудодобив",la:43.2153,lo:27.91849,src:"mrds",id:0},
-{n:"Агрополихим Девня",c:"drugo",com:"Фосфати — преработка",st:"Действащ завод",la:43.2486,lo:27.58509,src:"mrds",id:0},
-{n:"Неохим Димитровград",c:"drugo",com:"Фосфати — преработка",st:"Действащ завод",la:42.04867,lo:25.60178,src:"mrds",id:10134072}
+// 🟤 МЕТАЛИ (Fe, Mn, Ti)
+{n:"Кремиковци",c:"met",com:"Желязо (лимонит-сидерит) + Pb, барит",st:"Закрит рудник и комбинат",la:42.78,lo:23.51,approx:1,src:"публ."},
+{n:"Мартиново (Чипровско)",c:"met",com:"Желязо, флуорит",st:"Закрито",la:43.383,lo:22.878,approx:1,src:"публ."},
+{n:"Варненски манганов басейн (Оброчище)",c:"met",com:"Манган — едно от най-големите в Европа",st:"Рудодобив",la:43.2153,lo:27.91849,src:"mrds",id:0},
+{n:"Сакар планина",c:"met",com:"Титан",st:"Перспектива",la:41.99868,lo:26.25177,src:"mrds",id:0},
+{n:"Странджа/Кости (запис MRDS — коорд. под въпрос)",c:"met",com:"Титан, желязо, ванадий",st:"Проявление",la:42.76004,lo:25.23332,src:"mrds",id:10008264},
+
+// ⚫ ЕНЕРГИЙНИ (въглища, нефт, газ)
+{n:"Марица-изток (Раднево)",c:"energo",com:"Лигнитни въглища — най-големият басейн",st:"Действащи открити рудници",la:42.28,lo:25.93,approx:1,src:"публ."},
+{n:"Перник",c:"energo",com:"Кафяви въглища",st:"Исторически басейн",la:42.60,lo:23.03,approx:1,src:"публ."},
+{n:"Бобов дол",c:"energo",com:"Кафяви въглища",st:"Затихващ добив",la:42.36,lo:22.99,approx:1,src:"публ."},
+{n:"Своге",c:"energo",com:"Антрацитни въглища",st:"Закрито",la:42.96,lo:23.35,approx:1,src:"публ."},
+{n:"Твърдица",c:"energo",com:"Черни въглища (Балкански басейн)",st:"Закрито",la:42.70,lo:25.90,approx:1,src:"публ."},
+{n:"Долни Дъбник",c:"energo",com:"Нефт (историческо находище)",st:"Затихващ добив",la:43.40,lo:24.43,approx:1,src:"публ."},
+{n:"Чирен",c:"energo",com:"Природен газ — находище и подземно хранилище",st:"Действащо хранилище",la:43.30,lo:23.62,approx:1,src:"публ."},
+
+// 🟢 ИНДУСТРИАЛНИ МИНЕРАЛИ
+{n:"Провадия (Мировско находище)",c:"ind",com:"Каменна сол — солодобив чрез излужване",st:"Действащ (Провадсол)",la:43.18,lo:27.44,approx:1,src:"публ."},
+{n:"Бели пласт (Кърджалийско)",c:"ind",com:"Зеолити (клиноптилолит)",st:"Добив в района",la:41.75,lo:25.45,approx:1,src:"публ."},
+{n:"Михалково (Девинско)",c:"ind",com:"Флуорит",st:"Находище",la:41.87,lo:24.43,approx:1,src:"публ."},
+{n:"Агрополихим Девня",c:"ind",com:"Фосфати — преработка",st:"Действащ завод",la:43.2486,lo:27.58509,src:"mrds",id:0},
+{n:"Неохим Димитровград",c:"ind",com:"Фосфати — преработка",st:"Действащ завод",la:42.04867,lo:25.60178,src:"mrds",id:10134072}
 ];
 
 const CATS={
-  uran:{name:"☢ Уран",color:"var(--uran)",hex:"#d4e157"},
-  zlato:{name:"🥇 Злато",color:"var(--zlato)",hex:"#ffc94d"},
-  med:{name:"Мед",color:"var(--med)",hex:"#ff8a65"},
-  pbzn:{name:"Олово-цинк",color:"var(--pbzn)",hex:"#8fa6b8"},
-  drugo:{name:"Друго",color:"var(--drugo)",hex:"#7e8ce0"}
+  uran:{name:"☢ Уран",hex:"#9e9d24"},
+  zlato:{name:"🥇 Злато",hex:"#f9a825"},
+  med:{name:"Мед",hex:"#e64a19"},
+  pbzn:{name:"Олово-цинк",hex:"#607d8b"},
+  met:{name:"Метали Fe/Mn/Ti",hex:"#8d6e63"},
+  energo:{name:"Енергийни",hex:"#37474f"},
+  ind:{name:"Индустриални",hex:"#26a69a"}
 };
 const active=new Set(["uran","zlato"]); // старт: фокусът на проекта
 
 // ---- КАРТА ------------------------------------------------------------
-const map=L.map("map",{zoomControl:true,attributionControl:true}).setView([42.35,25.0],7);
-L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+const map=L.map("map",{zoomControl:true,attributionControl:true}).setView([42.55,25.3],7);
+L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
  {attribution:'© OpenStreetMap · © CARTO',maxZoom:18}).addTo(map);
 
 const layer=L.layerGroup().addTo(map);
@@ -182,18 +201,18 @@ function render(){
     let m;
     if(d.c==="uran"){
       m=L.marker([d.la,d.lo],{icon:L.divIcon({className:"",html:
-        '<div class="u-pulse" style="width:14px;height:14px;border:2px solid #0e1116"></div>',
-        iconSize:[14,14],iconAnchor:[7,7]})});
+        '<div class="u-pulse" style="width:16px;height:16px"></div>',
+        iconSize:[16,16],iconAnchor:[8,8]})});
     }else{
-      m=L.circleMarker([d.la,d.lo],{radius:7,color:"#0e1116",weight:2,
-        fillColor:CATS[d.c].hex,fillOpacity:.95});
+      m=L.circleMarker([d.la,d.lo],{radius:7,color:"#263238",weight:1.5,
+        fillColor:CATS[d.c].hex,fillOpacity:.9});
     }
     m.bindPopup(popupHTML(d));
     layer.addLayer(m);
   });
   const total=Object.values(cnt).reduce((a,b)=>a+b,0);
   document.getElementById("stats").textContent=
-    `${total} обекта показани · ${D.length} общо · USGS MRDS + МААЕ UDEPO`;
+    `${total} обекта показани · ${D.length} общо · MRDS + UDEPO + публични данни`;
 }
 
 // ---- ЧИПОВЕ -----------------------------------------------------------
